@@ -66,7 +66,7 @@
 				{
 					"directoryIndex" : 1,
 					"id" : "swappywrapper::@7e25bd1f32ce224db4e9",
-					"jsonFile" : "target-swappywrapper-RelWithDebInfo-72e1fb291e94dc2b1040.json",
+					"jsonFile" : "target-swappywrapper-RelWithDebInfo-d6742ef9f5a86b959e5c.json",
 					"name" : "swappywrapper",
 					"projectIndex" : 1
 				}
@@ -76,7 +76,7 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "C:/Users/tyuun/KumaDen/.utmp/RelWithDebInfo/a1y5691p/arm64-v8a",
+		"build" : "C:/Users/tyuun/KumaDen/.utmp/RelWithDebInfo/a1y5691p/armeabi-v7a",
 		"source" : "C:/Users/tyuun/KumaDen/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/cpp"
 	},
 	"version" : 

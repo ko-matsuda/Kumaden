@@ -5,13 +5,12 @@ public class LaneController : MonoBehaviour
 {
     public static LaneController Instance;
 
-    [Header("LaneL, LaneM, LaneR ‚Ì MeshRenderer ‚ğ“o˜^i”z—ñƒTƒCƒY3j")]
+    [Header("LaneL, LaneM, LaneR ã® MeshRenderer ã‚’ç™»éŒ²ï¼ˆé…åˆ—ã‚µã‚¤ã‚º3ï¼‰")]
     public MeshRenderer[] laneRenderers;
 
     void Awake()
     {
         Instance = this;
-        // ‹N“®‚É‘SƒŒ[ƒ“‚ğ”ñ•\¦
         foreach (var r in laneRenderers)
         {
             if (r == null) continue;
@@ -19,7 +18,7 @@ public class LaneController : MonoBehaviour
         }
     }
 
-    // Pickup ‚©‚çŒÄ‚Î‚ê‚é
+    // Pickup ã‹ã‚‰å‘¼ã°ã‚Œã‚‹
     public void HighlightLane(int laneIndex, float sec)
     {
         if (laneRenderers == null || laneIndex < 0 || laneIndex >= laneRenderers.Length) return;
@@ -28,10 +27,10 @@ public class LaneController : MonoBehaviour
         StartCoroutine(CoShow(r, sec));
     }
 
-    private IEnumerator CoShow(MeshRenderer r, float sec)
+    private System.Collections.IEnumerator CoShow(MeshRenderer r, float sec)
     {
-        r.enabled = true;                  // š ÚG‚ÉON
+        r.enabled = true;
         yield return new WaitForSeconds(sec);
-        r.enabled = false;                 // š ŠÔ‚ªŒo‚Á‚½‚çOFF
+        r.enabled = false;
     }
 }

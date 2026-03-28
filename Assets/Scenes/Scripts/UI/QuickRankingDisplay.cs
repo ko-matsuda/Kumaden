@@ -116,23 +116,19 @@ public void ShowRanking(int myRank, int myScore, RankingEntry topPlayer, Ranking
         SetRankLine(rankSelfRank, rankSelfName, rankSelfScore, myRank, "YOU", myScore, selfColor);
         SetRankLine(rankBottomRank, rankBottomName, rankBottomScore, bottomRank, bottomPlayer.playerName, bottomPlayer.score, otherColor);
         
-        // 難易度ラベル表示
-        int currentRound = 1;
-        if (DifficultyManager.Instance != null)
-            currentRound = DifficultyManager.Instance.GetCurrentRound();
-        
+        // ステージ番号から難易度ラベルを表示
         if (sessionCountText != null)
         {
+            int stage = DifficultyManager.Instance != null ? DifficultyManager.Instance.GetCurrentStage() : 0;
             string[] difficultyLabels = { "Easy", "Normal", "Hard" };
-            sessionCountText.text = difficultyLabels[Mathf.Clamp(currentRound - 1, 0, 2)];
+            sessionCountText.text = difficultyLabels[Mathf.Clamp(stage / 2, 0, 2)];
         }
 
-        // ボタンテキストをランクで変える（currentRankはResultCallerから事前にセット済み）
         bool isSuccess = (currentRank == "S" || currentRank == "A" || currentRank == "B");
         Debug.Log($"[QuickRankingDisplay] ShowRanking - currentRank={currentRank}, isSuccess={isSuccess}");
         if (retryButton != null)
         {
-            if (retryButton != null) retryButton.interactable = true;
+            retryButton.interactable = true;
             var btnText = retryButton.GetComponentInChildren<TextMeshProUGUI>();
             if (btnText != null)
                 btnText.text = isSuccess ? "NEXT" : "RETRY";
@@ -196,9 +192,9 @@ private void HandleRetryLogic()
             return;
         }
 
-        int currentRound = DifficultyManager.Instance.GetCurrentRound();
+        int currentStage = DifficultyManager.Instance.GetCurrentStage();
         bool isSuccess = (currentRank == "S" || currentRank == "A" || currentRank == "B");
-        Debug.Log($"[QuickRankingDisplay] HandleRetryLogic - Round:{currentRound}, Rank:{currentRank}, isSuccess:{isSuccess}");
+        Debug.Log($"[QuickRankingDisplay] HandleRetryLogic - Stage:{currentStage}, Rank:{currentRank}, isSuccess:{isSuccess}");
 
         if (!isSuccess)
         {
@@ -216,19 +212,19 @@ private void HandleRetryLogic()
                 {
                     adManager.ShowAd(() =>
                     {
-                        DifficultyManager.Instance.SetRound(currentRound);
+                        DifficultyManager.Instance.SetStage(currentStage);
                         LoadMainScene();
                     });
                 }
                 else
                 {
-                    DifficultyManager.Instance.SetRound(currentRound);
+                    DifficultyManager.Instance.SetStage(currentStage);
                     LoadMainScene();
                 }
             }
             else
             {
-                DifficultyManager.Instance.SetRound(currentRound);
+                DifficultyManager.Instance.SetStage(currentStage);
                 LoadMainScene();
             }
             return;
@@ -238,31 +234,31 @@ private void HandleRetryLogic()
         PlayerPrefs.SetInt("RetryCount", 0);
         PlayerPrefs.Save();
 
-        if (currentRound >= 3)
+        if (DifficultyManager.Instance.IsLastStage())
         {
-            // Round 3 完了 → 広告表示 → Round 1 へ
-            Debug.Log("[QuickRankingDisplay] Round 3 完了！広告表示後、Round 1 へ");
+            // Stage 5 完了 → 広告表示 → Stage 0 へ
+            Debug.Log("[QuickRankingDisplay] Stage 5 完了！広告表示後、Stage 0 へ");
             var adManager = AdMobRewardedManager.Instance;
             if (adManager != null)
             {
                 adManager.ShowAd(() =>
                 {
-                    DifficultyManager.Instance.SetRound(1);
+                    DifficultyManager.Instance.SetStage(0);
                     LoadMainScene();
                 });
             }
             else
             {
                 Debug.LogWarning("[QuickRankingDisplay] AdMobRewardedManager not found");
-                DifficultyManager.Instance.SetRound(1);
+                DifficultyManager.Instance.SetStage(0);
                 LoadMainScene();
             }
         }
         else
         {
-            // 成功 → 次のラウンドへ
-            Debug.Log($"[QuickRankingDisplay] 成功！Round {currentRound} → Round {currentRound + 1}");
-            DifficultyManager.Instance.SetRound(currentRound + 1);
+            // 成功 → 次のステージへ
+            Debug.Log($"[QuickRankingDisplay] 成功！Stage {currentStage} → Stage {currentStage + 1}");
+            DifficultyManager.Instance.SetStage(currentStage + 1);
             LoadMainScene();
         }
     }
